@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Quest | Wander Log</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0f3d3e; --teal-2: #1d5a5b; --sand: #f6efe3; --paper: #fffaf1;
+    --coral: #e07a5f; --ink: #243334; --muted: #6b7a7b; --good: #2f7d5b; --bad: #b5443a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Nunito Sans", Verdana, sans-serif; color: var(--ink);
+    background: radial-gradient(circle at 20% 0%, #1d5a5b 0%, #0f3d3e 55%, #0a2c2d 100%);
+  }
+  a { color: inherit; }
+  .bar { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 16px 20px; color: var(--sand); flex-wrap: wrap; gap: 10px; }
+  .bar a { text-decoration: none; font-weight: 700; opacity: .85; }
+  .bar a:hover { opacity: 1; }
+  .bar nav { display: flex; gap: 18px; }
+  h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; margin: 0; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+  .card { background: var(--paper); border-radius: 18px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+
+  /* Game panel */
+  .hud { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pill { background: var(--sand); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; }
+  .pill b { color: var(--teal); }
+  .progress { height: 6px; background: #eadfcd; border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+  .progress span { display: block; height: 100%; background: var(--coral); width: 0; transition: width .4s ease; }
+
+  .region { display: inline-block; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--coral); margin-bottom: 6px; }
+  .q-title { font-size: 1.9rem; color: var(--teal); margin-bottom: 16px; }
+  .clues { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
+  .clue { background: #fff; border: 1px solid #eadfcd; border-left: 5px solid var(--teal); border-radius: 10px; padding: 12px 14px; animation: drop .35s ease; }
+  .clue .n { font-weight: 800; color: var(--teal); margin-right: 6px; }
+  .clue.locked { border-left-color: #d9cdb8; color: #a79c8a; background: repeating-linear-gradient(45deg,#fbf6ec,#fbf6ec 8px,#f6efe3 8px,#f6efe3 16px); animation: none; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice { font: inherit; font-weight: 700; font-size: 1rem; padding: 14px; border-radius: 12px; border: 2px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; transition: background .15s, transform .1s; text-align: left; }
+  .choice:hover:not(:disabled) { background: var(--sand); transform: translateY(-1px); }
+  .choice:disabled { cursor: default; }
+  .choice.wrong { border-color: var(--bad); color: var(--bad); background: #fbeceb; text-decoration: line-through; }
+  .choice.right { border-color: var(--good); background: var(--good); color: #fff; }
+  .choice kbd { font: inherit; font-size: .75rem; opacity: .55; margin-right: 8px; }
+
+  .feedback { margin-top: 18px; padding: 16px; border-radius: 12px; display: none; }
+  .feedback.show { display: block; animation: drop .3s ease; }
+  .feedback.good { background: #e6f3ec; color: #1f5a40; }
+  .feedback.bad { background: #fbeceb; color: #7d2f28; }
+  .feedback h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .fact { margin: 6px 0 12px; }
+  .btn { font: inherit; font-weight: 800; border: 0; border-radius: 999px; padding: 12px 24px; background: var(--coral); color: #fff; cursor: pointer; }
+  .btn:hover { background: #c9654b; }
+  .btn.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+  .btn.ghost:hover { background: var(--sand); }
+
+  /* Passport panel */
+  .passport { background: #23384f; color: #e8dcc0; border-radius: 18px; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.3); position: sticky; top: 20px; }
+  .passport-cover { text-align: center; padding: 14px 10px 10px; }
+  .passport-cover h2 { font-size: 1.4rem; letter-spacing: .12em; color: #e8c77a; }
+  .passport-cover p { margin: 2px 0 0; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+  .page { background: var(--paper); border-radius: 10px; min-height: 380px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start;
+          background-image: repeating-linear-gradient(0deg, transparent, transparent 23px, #f1e8d6 24px); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .9rem; padding: 40px 10px; }
+  .stamp { aspect-ratio: 1; border: 3px double currentColor; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+           font-weight: 800; font-size: .62rem; line-height: 1.15; text-transform: uppercase; padding: 6px; opacity: .88; animation: stamp .45s cubic-bezier(.2,1.6,.4,1); }
+  .stamp .ico { font-size: 1.3rem; line-height: 1; margin-bottom: 2px; }
+  .stamp .pts { font-size: .55rem; opacity: .8; }
+  .stamp.sq { border-radius: 8px; }
+  @keyframes stamp { from { transform: scale(2.2) rotate(0deg); opacity: 0; } }
+  .passport-foot { display: flex; justify-content: space-between; padding: 10px 6px 4px; font-size: .8rem; }
+
+  /* Start & end screens */
+  .center { text-align: center; padding: 20px 10px; }
+  .center h1 { font-size: 2.6rem; color: var(--teal); margin-bottom: 8px; }
+  .center p { max-width: 520px; margin: 0 auto 18px; color: var(--muted); }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; text-align: left; }
+  .how div { background: var(--sand); border-radius: 12px; padding: 14px; font-size: .92rem; }
+  .how b { display: block; color: var(--teal); font-size: 1.4rem; font-family: "DM Serif Display", Georgia, serif; }
+  .rank { font-size: 1.1rem; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: .1em; }
+  .big-score { font-family: "DM Serif Display", Georgia, serif; font-size: 4rem; color: var(--teal); line-height: 1; margin: 8px 0; }
+  .modes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .mode { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .mode.on { background: var(--teal); color: #fff; }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; }
+    .passport { position: static; }
+    .how { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } .q-title { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="scratch.html">&larr; Back to my bucket list</a>
+  <nav><a href="index.html">Wander Log home</a><a href="resume.html">Résumé</a></nav>
+</div>
+
+<div class="wrap">
+  <main class="card" id="game" aria-live="polite"></main>
+
+  <aside class="passport" aria-label="Your passport">
+    <div class="passport-cover">
+      <h2>PASSPORT</h2>
+      <p>Wander Log · Passport Quest</p>
+    </div>
+    <div class="page" id="stamps"><div class="empty">No stamps yet.<br>Guess a destination to earn your first one.</div></div>
+    <div class="passport-foot"><span id="stampCount">0 stamps</span><span id="best">Best: 0</span></div>
+  </aside>
+</div>
+
+<script>
+/* ---------------- Data ---------------- */
+const PLACES = [
+  { name: "Kyoto, Japan", region: "Asia", icon: "⛩️", color: "#b5443a",
+    clues: ["Over 1,600 Buddhist temples are scattered across this former imperial capital.", "Thousands of vermilion torii gates climb a mountain on its southern edge.", "It was Japan's capital for more than 1,000 years before Tokyo."],
+    fact: "Kyoto was removed from the list of atomic-bomb targets in WWII partly because of its cultural value." },
+  { name: "Reykjavík, Iceland", region: "Europe", icon: "🌋", color: "#2d5f8a",
+    clues: ["Most homes here are heated by geothermal water piped from underground.", "In June the sun barely sets; in December you get about four hours of daylight.", "It is the world's northernmost capital of a sovereign state."],
+    fact: "Around two-thirds of Iceland's population lives in or near this city." },
+  { name: "Cusco, Peru", region: "South America", icon: "🦙", color: "#8a5a2b",
+    clues: ["Sitting at about 11,000 ft, many visitors drink coca tea for altitude sickness.", "Spanish colonial churches here are built on top of precisely fitted stone walls.", "It was the capital of the Inca Empire and is the gateway to Machu Picchu."],
+    fact: "Some Inca walls in the city are so precise that a knife blade won't fit between the stones." },
+  { name: "Marrakech, Morocco", region: "Africa", icon: "🕌", color: "#c0622f",
+    clues: ["Its old walled city is nicknamed the 'Red City' for its clay-colored buildings.", "Snake charmers, storytellers, and food stalls fill its main square each night.", "Its central square, Jemaa el-Fnaa, is a UNESCO-listed cultural space."],
+    fact: "The Atlas Mountains, visible from the city, are snow-capped for much of the year." },
+  { name: "Banff, Canada", region: "North America", icon: "🏔️", color: "#2f7d5b",
+    clues: ["Glacial flour gives its lakes an unreal turquoise color.", "It sits inside its country's oldest national park, created in 1885.", "Lake Louise and Moraine Lake are both short drives away in Alberta."],
+    fact: "Banff National Park has wildlife overpasses so animals can safely cross the Trans-Canada Highway." },
+  { name: "Petra, Jordan", region: "Middle East", icon: "🏛️", color: "#b0603e",
+    clues: ["You enter through the Siq, a narrow canyon over a kilometer long.", "Its most famous building was carved directly into a rose-colored cliff.", "It was the capital of the Nabataean kingdom and appears in an Indiana Jones film."],
+    fact: "Archaeologists estimate that only about 15% of the city has been excavated." },
+  { name: "Queenstown, New Zealand", region: "Oceania", icon: "🪂", color: "#3b6e8f",
+    clues: ["It calls itself the 'adventure capital of the world.'", "Commercial bungee jumping got its start from a nearby bridge in 1988.", "It sits on Lake Wakatipu beneath the Remarkables mountain range."],
+    fact: "Several Lord of the Rings filming locations are within an hour's drive." },
+  { name: "Santorini, Greece", region: "Europe", icon: "🏝️", color: "#2a62a8",
+    clues: ["The island is the rim of a flooded volcanic caldera.", "Whitewashed houses with blue domes cling to its cliffs.", "Sunset in the village of Oia draws crowds every evening."],
+    fact: "A massive eruption here around 1600 BC may have inspired the legend of Atlantis." },
+  { name: "Cape Town, South Africa", region: "Africa", icon: "🐧", color: "#4a6b3c",
+    clues: ["A flat-topped mountain with a cable car looms over the city.", "You can see a colony of African penguins at nearby Boulders Beach.", "Robben Island, where Nelson Mandela was imprisoned, is a ferry ride away."],
+    fact: "Table Mountain is estimated to be about six times older than the Himalayas." },
+  { name: "Zion National Park, Utah", region: "North America", icon: "🥾", color: "#b5503a",
+    clues: ["Hikers wade upstream through a river in a slot canyon called the Narrows.", "A chain-assisted trail leads to a famous summit named Angels Landing.", "It was Utah's first national park, established in 1919."],
+    fact: "Zion's Navajo sandstone cliffs rise as high as 2,000 feet above the canyon floor." },
+  { name: "Venice, Italy", region: "Europe", icon: "🛶", color: "#7a3e6b",
+    clues: ["The city is built on more than 100 small islands linked by around 400 bridges.", "Cars are banned in its historic center; buses here are boats.", "Gondolas glide along the Grand Canal past St. Mark's Basilica."],
+    fact: "Since 2024 the city charges day-trippers an entry fee on peak days to manage crowds." },
+  { name: "Hanoi, Vietnam", region: "Asia", icon: "🍜", color: "#a33b3b",
+    clues: ["A train squeezes through a narrow residential street lined with cafés.", "Pho and egg coffee are local specialties that started here.", "It is a capital city built around dozens of lakes, including Hoàn Kiếm."],
+    fact: "Egg coffee was invented here in 1946 during a milk shortage." },
+  { name: "Rio de Janeiro, Brazil", region: "South America", icon: "🎭", color: "#2f7d5b",
+    clues: ["Its New Year's Eve beach party draws more than two million people.", "A cable car climbs Sugarloaf Mountain above Guanabara Bay.", "A 30-meter statue of Christ the Redeemer overlooks the city."],
+    fact: "The city's name means 'River of January,' though there is no river; explorers mistook the bay for one." },
+  { name: "Edinburgh, Scotland", region: "Europe", icon: "🏰", color: "#4b4f7a",
+    clues: ["A castle sits on top of an extinct volcano in the middle of the city.", "Every August it hosts the world's largest performing-arts festival.", "The Royal Mile connects its castle to Holyrood Palace."],
+    fact: "J.K. Rowling wrote early Harry Potter chapters in cafés here." },
+  { name: "Bali, Indonesia", region: "Asia", icon: "🌺", color: "#3d7a4a",
+    clues: ["Rice terraces here use a 1,000-year-old cooperative irrigation system called subak.", "Its Day of Silence (Nyepi) shuts down even the airport for 24 hours.", "Ubud is its cultural heart, known for monkeys, temples, and yoga retreats."],
+    fact: "Unlike most of Indonesia, the majority of people on this island practice Hinduism." },
+  { name: "Yellowstone, Wyoming", region: "North America", icon: "♨️", color: "#8a6a1f",
+    clues: ["It holds about half of the world's active geysers.", "A rainbow-colored hot spring here is bigger than a football field.", "It became the world's first national park in 1872."],
+    fact: "Old Faithful erupts roughly every 60 to 110 minutes, and rangers predict each eruption." },
+  { name: "Cairo, Egypt", region: "Africa", icon: "🐪", color: "#a87b2e",
+    clues: ["It is the largest city in the Arab world.", "The Nile runs right through it.", "The Great Pyramids of Giza sit on its western edge."],
+    fact: "The Great Pyramid was the tallest human-made structure on Earth for about 3,800 years." },
+  { name: "Sydney, Australia", region: "Oceania", icon: "🦘", color: "#2a62a8",
+    clues: ["A coastal walk links Bondi Beach to Coogee.", "Locals nicknamed its steel arch bridge 'the Coathanger.'", "Its opera house roof looks like a set of white sails."],
+    fact: "The Opera House roof is covered with over one million tiles." },
+];
+const DISTRACTORS = ["Lisbon, Portugal", "Seoul, South Korea", "Havana, Cuba", "Prague, Czechia", "Buenos Aires, Argentina", "Istanbul, Turkey", "Vancouver, Canada", "Bangkok, Thailand", "Nairobi, Kenya", "Dubrovnik, Croatia", "Mexico City, Mexico", "Oslo, Norway", "Grand Canyon, Arizona", "Hội An, Vietnam"];
+
+const POINTS = [300, 200, 100]; // points by number of clues needed
+const RANKS = [
+  { min: 0,    label: "Day Tripper",  note: "Every journey starts somewhere. Try again and collect more stamps!" },
+  { min: 1200, label: "Weekend Wanderer", note: "Solid instincts. A few more trips and you'll be a pro." },
+  { min: 2000, label: "Seasoned Traveler", note: "You clearly read the guidebook before you go." },
+  { min: 2600, label: "Globetrotter", note: "Impressive. Your passport is running out of pages." },
+];
+
+/* ---------------- State ---------------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let S = {};
+let rounds = 8;
+const game = document.getElementById("game");
+const stampsEl = document.getElementById("stamps");
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function updateBest() { document.getElementById("best").textContent = "Best: " + store.get("pq-best", 0); }
+
+/* ---------------- Screens ---------------- */
+function startScreen() {
+  game.innerHTML = `
+    <div class="center">
+      <span class="region">Wander Log presents</span>
+      <h1>Passport Quest</h1>
+      <p>Guess the destination from its clues. The fewer clues you need, the more points you earn, and every correct answer gets a stamp in your passport.</p>
+      <div class="how">
+        <div><b>1 clue</b>Guess right away for 300 points.</div>
+        <div><b>Wrong?</b>A wrong guess unlocks the next clue and crosses out that answer.</div>
+        <div><b>Streaks</b>Three correct in a row earns a +100 streak bonus.</div>
+      </div>
+      <div class="modes" role="group" aria-label="Trip length">
+        ${[5, 8, 12].map(n => `<button class="mode ${n === rounds ? "on" : ""}" data-n="${n}">${n === 5 ? "Weekend" : n === 8 ? "Week-long" : "Gap year"} · ${n}</button>`).join("")}
+      </div>
+      <button class="btn" id="go">Board the plane &rarr;</button>
+    </div>`;
+  game.querySelectorAll(".mode").forEach(b => b.onclick = () => { rounds = +b.dataset.n; startScreen(); });
+  document.getElementById("go").onclick = newGame;
+}
+
+function newGame() {
+  S = { deck: shuffle(PLACES).slice(0, rounds), i: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, stamps: [] };
+  renderStamps();
+  nextRound();
+}
+
+function nextRound() {
+  if (S.i >= S.deck.length) return endScreen();
+  const p = S.deck[S.i];
+  const wrong = shuffle(DISTRACTORS.concat(PLACES.filter(x => x !== p).map(x => x.name))).slice(0, 3);
+  S.round = { place: p, clue: 0, options: shuffle([p.name, ...wrong]), crossed: [], done: false };
+  renderRound();
+}
+
+function renderRound() {
+  const r = S.round, p = r.place;
+  const pct = (S.i / S.deck.length) * 100;
+  game.innerHTML = `
+    <div class="hud">
+      <span class="pill">Stop <b>${S.i + 1}</b> / ${S.deck.length}</span>
+      <span class="pill">Score <b>${S.score}</b></span>
+      <span class="pill">Streak <b>${S.streak}</b> ${S.streak >= 2 ? "🔥" : ""}</span>
+      <span class="pill">Worth <b>${r.done ? "-" : POINTS[r.clue]}</b> pts</span>
+    </div>
+    <div class="progress"><span style="width:${pct}%"></span></div>
+    <span class="region">Region: ${esc(p.region)}</span>
+    <h2 class="q-title">Where in the world am I?</h2>
+    <ul class="clues">
+      ${p.clues.map((c, k) => k <= r.clue || r.done
+        ? `<li class="clue"><span class="n">Clue ${k + 1}</span>${esc(c)}</li>`
+        : `<li class="clue locked"><span class="n">Clue ${k + 1}</span>Locked: a wrong guess reveals it</li>`).join("")}
+    </ul>
+    <div class="choices">
+      ${r.options.map((o, k) => {
+        let cls = "choice";
+        if (r.crossed.includes(o)) cls += " wrong";
+        if (r.done && o === p.name) cls += " right";
+        const dis = r.done || r.crossed.includes(o);
+        return `<button class="${cls}" data-o="${esc(o)}" ${dis ? "disabled" : ""}><kbd>${k + 1}</kbd>${esc(o)}</button>`;
+      }).join("")}
+    </div>
+    <div class="feedback" id="fb"></div>`;
+  game.querySelectorAll(".choice").forEach(b => b.onclick = () => guess(b.dataset.o));
+}
+
+function guess(o) {
+  const r = S.round, p = r.place;
+  if (r.done || r.crossed.includes(o)) return;
+  if (o === p.name) {
+    let pts = POINTS[r.clue];
+    S.streak++; S.correct++;
+    S.bestStreak = Math.max(S.bestStreak, S.streak);
+    let bonus = S.streak > 0 && S.streak % 3 === 0 ? 100 : 0;
+    S.score += pts + bonus;
+    S.stamps.push({ p, pts: pts + bonus });
+    r.done = true;
+    renderRound();
+    renderStamps();
+    showFeedback(true, `Stamped! +${pts}${bonus ? ` and a +${bonus} streak bonus 🔥` : ""}`, p.fact);
+  } else {
+    r.crossed.push(o);
+    if (r.clue < 2) {
+      r.clue++;
+      renderRound();
+    } else {
+      S.streak = 0;
+      r.done = true;
+      renderRound();
+      showFeedback(false, `Out of clues. It was ${p.name}.`, p.fact);
+    }
+  }
+}
+
+function showFeedback(ok, title, fact) {
+  const fb = document.getElementById("fb");
+  const last = S.i + 1 >= S.deck.length;
+  fb.className = "feedback show " + (ok ? "good" : "bad");
+  fb.innerHTML = `<h3>${esc(title)}</h3><p class="fact"><b>Fun fact:</b> ${esc(fact)}</p>
+    <button class="btn" id="next">${last ? "See my results" : "Next destination &rarr;"}</button>`;
+  const btn = document.getElementById("next");
+  btn.focus();
+  btn.onclick = () => { S.i++; nextRound(); };
+}
+
+function endScreen() {
+  const best = store.get("pq-best", 0);
+  const isBest = S.score > best;
+  if (isBest) store.set("pq-best", S.score);
+  updateBest();
+  // Scale rank thresholds to the 8-round baseline
+  const scaled = S.score * (8 / S.deck.length);
+  const rank = RANKS.filter(x => scaled >= x.min).pop();
+  game.innerHTML = `
+    <div class="center">
+      <span class="region">Trip complete</span>
+      <div class="big-score">${S.score}</div>
+      <div class="rank">${rank.label}</div>
+      <p style="margin-top:12px">${rank.note}</p>
+      <div class="how">
+        <div><b>${S.correct}/${S.deck.length}</b>destinations stamped</div>
+        <div><b>${S.bestStreak}</b>longest streak</div>
+        <div><b>${isBest ? "New!" : best}</b>${isBest ? "personal best on this device" : "previous best"}</div>
+      </div>
+      <button class="btn" id="again">Plan another trip</button>
+      <button class="btn ghost" id="menu" style="margin-left:8px">Change trip length</button>
+    </div>`;
+  document.getElementById("again").onclick = newGame;
+  document.getElementById("menu").onclick = startScreen;
+}
+
+function renderStamps() {
+  const n = S.stamps ? S.stamps.length : 0;
+  document.getElementById("stampCount").textContent = n + (n === 1 ? " stamp" : " stamps");
+  if (!n) { stampsEl.innerHTML = `<div class="empty">No stamps yet.<br>Guess a destination to earn your first one.</div>`; return; }
+  stampsEl.innerHTML = S.stamps.map((s, k) => {
+    const rot = ((k * 37) % 30) - 15;
+    const short = s.p.name.split(",")[0];
+    return `<div class="stamp ${k % 3 === 1 ? "sq" : ""}" style="color:${s.p.color};transform:rotate(${rot}deg)" title="${esc(s.p.name)}">
+      <span class="ico">${s.p.icon}</span>${esc(short)}<span class="pts">+${s.pts}</span></div>`;
+  }).join("");
+}
+
+/* Keyboard: 1–4 to pick, Enter for next */
+document.addEventListener("keydown", e => {
+  if (!S.round) return;
+  if (!S.round.done && /^[1-4]$/.test(e.key)) {
+    const o = S.round.options[+e.key - 1];
+    if (o) guess(o);
+  }
+});
+
+updateBest();
+startScreen();
+</script>
+</body>
+</html>

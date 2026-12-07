@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wander Log | Travel Guides &amp; Trip Planning</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/site.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-compass me-2"></i>Wander Log</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Travel Tips</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container py-5">
+      <p class="eyebrow mb-2" style="color:#fbe3b8">Plan smarter. Travel farther.</p>
+      <h1 class="display-3 fw-bold mb-3">Every trip starts<br>with a good map.</h1>
+      <p class="lead mb-4">Honest destination guides, budget breakdowns, and the planning habits that turn a vague "someday" into a booked ticket.</p>
+      <a href="#destinations" class="btn btn-coral btn-lg me-2">Explore destinations</a>
+      <a href="#tips" class="btn btn-outline-light btn-lg">Planning tips</a>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section class="py-5 border-bottom bg-white">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3"><div class="stat">12</div><div class="text-secondary">Countries visited</div></div>
+        <div class="col-6 col-md-3"><div class="stat">9</div><div class="text-secondary">National parks</div></div>
+        <div class="col-6 col-md-3"><div class="stat">40+</div><div class="text-secondary">Trips planned</div></div>
+        <div class="col-6 col-md-3"><div class="stat">1</div><div class="text-secondary">Carry-on bag, always</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations" class="section">
+    <div class="container">
+      <p class="eyebrow mb-1">Featured guides</p>
+      <h2 class="mb-4">Where to go next</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card dest-card h-100">
+            <img src="images/desert.svg" class="card-img-top" alt="Illustration of a red rock arch in the desert">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Utah, USA</span>
+              <h3 class="h5 card-title">Arches &amp; Canyonlands</h3>
+              <p class="card-text small text-secondary">Sunrise hikes, slot canyons, and the best dark-sky stargazing in the West. Best in spring and fall.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card dest-card h-100">
+            <img src="images/mountains.svg" class="card-img-top" alt="Illustration of snow-capped mountains and pine forest">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Switzerland</span>
+              <h3 class="h5 card-title">The Swiss Alps</h3>
+              <p class="card-text small text-secondary">Scenic trains, alpine lakes, and hut-to-hut hiking. A rail pass pays for itself in about four days.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card dest-card h-100">
+            <img src="images/beach.svg" class="card-img-top" alt="Illustration of a palm tree on a tropical beach">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Hawaiʻi, USA</span>
+              <h3 class="h5 card-title">Kauaʻi</h3>
+              <p class="card-text small text-secondary">The Nā Pali Coast, Waimea Canyon, and quiet beaches. Rent a car and plan around the weather.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card dest-card h-100">
+            <img src="images/city.svg" class="card-img-top" alt="Illustration of a city skyline at dusk">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Japan</span>
+              <h3 class="h5 card-title">Tokyo</h3>
+              <p class="card-text small text-secondary">Neighborhood-by-neighborhood food crawls, efficient transit, and day trips to Nikko and Hakone.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section id="tips" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow mb-1">How I plan</p>
+      <h2 class="mb-5">Four habits that make trips easier</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <span class="tip-icon mb-3"><i class="bi bi-calendar-check"></i></span>
+          <h3 class="h5">Book the bottleneck first</h3>
+          <p class="text-secondary">Find the one thing with limited availability (a permit, a ryokan, a hut) and build the rest of the trip around it.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <span class="tip-icon mb-3"><i class="bi bi-piggy-bank"></i></span>
+          <h3 class="h5">Budget per day</h3>
+          <p class="text-secondary">Split costs into fixed (flights, lodging) and daily (food, transit, fun). A daily number is easier to stick to.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <span class="tip-icon mb-3"><i class="bi bi-backpack2"></i></span>
+          <h3 class="h5">Pack for one week</h3>
+          <p class="text-secondary">Whether the trip is 7 days or 30, pack for one week and plan a laundry stop. Your shoulders will thank you.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <span class="tip-icon mb-3"><i class="bi bi-cloud-download"></i></span>
+          <h3 class="h5">Go offline-ready</h3>
+          <p class="text-secondary">Download maps, tickets, and translations before you leave. Trailheads and train tunnels rarely have signal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-4 text-center">
+          <img src="images/avatar.svg" class="img-fluid rounded-circle shadow-sm" style="max-width:220px" alt="Profile illustration">
+        </div>
+        <div class="col-md-8">
+          <p class="eyebrow mb-1">About me</p>
+          <h2 class="mb-3">Hi, I'm Your Name.</h2>
+          <p>I'm an Information Systems student at Brigham Young University who spends far too much time comparing flight prices and building spreadsheets for trips. Wander Log is where I share the guides and planning systems I actually use.</p>
+          <p class="mb-4">When I'm not studying, you'll find me on a trail in southern Utah or planning the next long weekend.</p>
+          <a href="resume.html" class="btn btn-outline-dark"><i class="bi bi-file-earmark-person me-1"></i> View my résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>&copy; 2026 Wander Log · Your Name</span>
+      <span><a href="index.html">Home</a> · <a href="#destinations">Destinations</a> · <a href="resume.html">Résumé</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

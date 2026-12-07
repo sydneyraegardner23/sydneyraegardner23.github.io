@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4d8"/><stop offset="1" stop-color="#d7f0f2"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c8a9a"/><stop offset="1" stop-color="#4fc0c6"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#s)"/>
+<circle cx="120" cy="90" r="40" fill="#fff3c4"/>
+<rect y="210" width="600" height="80" fill="url(#w)"/>
+<path d="M0 280 Q150 260 300 284 T600 276 L600 400 L0 400Z" fill="#f2dcb0"/>
+<path d="M0 286 Q150 268 300 290 T600 282" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M455 330 Q470 230 440 150" stroke="#6b4a32" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#2e7d4f"><path d="M440 150 q-60 -10 -90 30 q50 -18 90 -30z"/><path d="M440 150 q60 -20 100 14 q-56 -10 -100 -14z"/><path d="M440 150 q-20 -50 -70 -56 q46 24 70 56z"/><path d="M440 150 q30 -50 80 -46 q-50 18 -80 46z"/></g>
+</svg>

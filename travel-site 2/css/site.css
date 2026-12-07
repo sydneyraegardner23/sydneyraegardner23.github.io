@@ -1,0 +1,78 @@
+/* Small custom layer on top of Bootstrap for the professional pages */
+:root {
+  --teal: #0f3d3e;
+  --teal-2: #1d5a5b;
+  --sand: #f4ede1;
+  --coral: #e07a5f;
+  --ink: #1d2b2c;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fbf8f3;
+}
+
+h1, h2, h3, .navbar-brand, .display-font {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.navbar { background: var(--teal); }
+.navbar .nav-link { color: rgba(255,255,255,.82); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: #fff; }
+
+.btn-coral { background: var(--coral); border-color: var(--coral); color: #fff; }
+.btn-coral:hover { background: #c9654b; border-color: #c9654b; color: #fff; }
+
+.hero {
+  min-height: 78vh;
+  background: linear-gradient(rgba(10,35,36,.35), rgba(10,35,36,.55)), url("../images/hero.svg") center / cover no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.hero .lead { max-width: 38rem; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--coral);
+}
+
+.section { padding: 5rem 0; }
+.section-alt { background: var(--sand); }
+
+.dest-card { border: 0; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.dest-card:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(15,61,62,.15); }
+.dest-card img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+.stat { font-family: "Fraunces", Georgia, serif; font-size: 2.6rem; color: var(--teal); line-height: 1; }
+
+.tip-icon {
+  width: 3rem; height: 3rem; border-radius: .75rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--teal); color: #fff; font-size: 1.3rem;
+}
+
+footer { background: var(--teal); color: rgba(255,255,255,.8); }
+footer a { color: #fff; }
+
+/* Résumé */
+.resume-header { background: var(--teal); color: #fff; }
+.resume-section h2 {
+  font-size: 1.35rem;
+  border-bottom: 2px solid var(--coral);
+  padding-bottom: .35rem;
+  margin-bottom: 1.25rem;
+}
+.resume-item + .resume-item { margin-top: 1.25rem; }
+.resume-item .when { color: #5b6b6c; font-size: .92rem; white-space: nowrap; }
+.skill-badge { background: var(--sand); color: var(--teal); font-weight: 500; }
+
+@media print {
+  .navbar, footer, .no-print { display: none !important; }
+  .resume-header { background: none; color: var(--ink); }
+}

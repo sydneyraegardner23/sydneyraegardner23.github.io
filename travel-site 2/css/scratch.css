@@ -1,0 +1,285 @@
+/* ===========================================================
+   scratch.css — written from scratch for scratch.html
+   (no Bootstrap anywhere on this page)
+   =========================================================== */
+
+/* ---------- Base: custom background color, font family, font color ---------- */
+body {
+  margin: 0;
+  background-color: #f6efe3;            /* custom background color */
+  font-family: "Nunito Sans", Verdana, sans-serif;   /* font family */
+  color: #243334;                        /* font color */
+  line-height: 1.65;
+}
+
+h1, h2 {
+  font-family: "DM Serif Display", Georgia, serif;   /* font family */
+  font-weight: 400;
+  color: #0f3d3e;                        /* font color */
+  margin-top: 0;
+}
+
+a {
+  color: #b5503a;
+}
+
+a:hover {
+  color: #0f3d3e;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Top bar div ---------- */
+.top-bar {
+  background-color: #0f3d3e;
+  position: sticky;                      /* positioning */
+  top: 0;
+  z-index: 10;
+}
+
+.top-bar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.top-bar a {
+  color: #f6efe3;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.top-bar a:hover {
+  color: #f2a488;
+}
+
+.top-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 22px;
+}
+
+/* ---------- Header div ---------- */
+.header-block {
+  text-align: center;
+  padding: 70px 20px 60px;
+  background: linear-gradient(rgba(15, 61, 62, 0.55), rgba(15, 61, 62, 0.75)), url("../images/hero.svg") center / cover no-repeat;
+}
+
+.header-block h1 {
+  color: #ffffff;
+  font-size: 3.2rem;
+  margin: 0 0 10px;
+}
+
+.header-block .kicker {
+  color: #fbe3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.header-block .intro {
+  color: #f6efe3;
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* ---------- Page layout divs: two columns positioned side by side ---------- */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;                         /* positioning */
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.side-column {
+  flex: 0 0 230px;
+  position: sticky;                      /* sidebar stays in view while scrolling */
+  top: 80px;
+}
+
+.main-column {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Content box divs ---------- */
+.toc-box,
+.content-box {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: 0 6px 20px rgba(15, 61, 62, 0.08);
+}
+
+.content-box {
+  margin-bottom: 32px;
+  scroll-margin-top: 80px;               /* keeps anchors clear of the sticky bar */
+}
+
+.toc-box h2 {
+  font-size: 1.3rem;
+}
+
+.toc-box ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.toc-box li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Nested lists ---------- */
+.bucket > li {
+  margin-bottom: 14px;
+}
+
+.bucket .place {
+  font-weight: 700;
+  color: #0f3d3e;
+}
+
+.bucket ul {
+  list-style-type: square;
+  color: #4a5b5c;
+  margin-top: 4px;
+}
+
+/* ---------- Postcard gallery ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.postcard {
+  background-color: #fbf8f3;
+  border: 1px solid #e6dccb;
+  border-radius: 10px;
+  padding: 10px;
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease;
+}
+
+.postcard:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.postcard:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.postcard img {
+  border-radius: 6px;
+}
+
+.caption {
+  font-family: "DM Serif Display", Georgia, serif;
+  color: #b5503a;
+  text-align: center;
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+/* ---------- Video + Tableau frames ---------- */
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame iframe,
+.tableau-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+
+.tableau-frame {
+  height: 720px;
+}
+
+.source-note {
+  font-size: 0.85rem;
+  color: #6b7a7b;
+  margin-bottom: 0;
+}
+
+/* ---------- App call-out ---------- */
+.app-callout {
+  background-color: #0f3d3e;
+  color: #f6efe3;
+}
+
+.app-callout h2 {
+  color: #ffffff;
+}
+
+.big-button {
+  display: inline-block;
+  background-color: #e07a5f;
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.big-button:hover {
+  background-color: #f6efe3;
+  color: #0f3d3e;
+}
+
+/* ---------- Footer div ---------- */
+.footer-block {
+  text-align: center;
+  padding: 26px 20px;
+  background-color: #0f3d3e;
+}
+
+.footer-block a {
+  color: #f6efe3;
+  font-weight: 700;
+}
+
+.footer-block .divider {
+  color: #6f9495;
+  margin: 0 10px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .page-wrapper {
+    flex-direction: column;
+  }
+  .side-column {
+    position: static;
+    width: 100%;
+  }
+  .header-block h1 {
+    font-size: 2.3rem;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .tableau-frame {
+    height: 560px;
+  }
+}

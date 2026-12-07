@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4e5f"/><stop offset=".55" stop-color="#e9a178"/><stop offset="1" stop-color="#f6d6a8"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b48d"/><stop offset="1" stop-color="#244c57"/></linearGradient>
+</defs>
+<rect width="1600" height="700" fill="url(#sky)"/>
+<circle cx="1120" cy="360" r="70" fill="#fbe3b8" opacity=".9"/>
+<path d="M0 430 L180 300 L320 390 L520 220 L700 380 L860 280 L1040 400 L1240 250 L1420 360 L1600 290 L1600 520 L0 520Z" fill="#7a5c6e" opacity=".55"/>
+<path d="M0 470 L220 360 L380 440 L560 330 L760 450 L960 350 L1160 460 L1360 370 L1600 440 L1600 540 L0 540Z" fill="#3d4d5c"/>
+<path d="M520 220 L560 252 L540 250 L520 268 L500 248 L484 252Z" fill="#f4ede1" opacity=".8"/>
+<path d="M1240 250 L1276 280 L1256 278 L1238 296 L1222 276 L1206 280Z" fill="#f4ede1" opacity=".8"/>
+<rect y="520" width="1600" height="180" fill="url(#lake)"/>
+<rect x="1060" y="545" width="120" height="4" fill="#fbe3b8" opacity=".6"/><rect x="1080" y="565" width="80" height="3" fill="#fbe3b8" opacity=".45"/><rect x="1095" y="585" width="50" height="2" fill="#fbe3b8" opacity=".35"/>
+<g fill="#16302f"><path d="M60 540 l26-90 26 90z"/><path d="M100 540 l20-70 20 70z"/><path d="M1460 540 l28-100 28 100z"/><path d="M1510 540 l20-70 20 70z"/><path d="M1400 540 l18-60 18 60z"/></g>
+</svg>
